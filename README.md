@@ -1,228 +1,190 @@
-# SLM Task-Capability Profiling
+# What Single-Prompt Accuracy Misses
 
-Empirical benchmarking framework for evaluating small language models (1–9B parameters) across NLP task types, with a focus on **calibration** and **prompt robustness** — dimensions missing from existing SLM evaluations.
+A Multi-Variant Reliability Audit of Language Models — companion code, configs, and outputs for:
 
-Companion to the paper:
-> *"Profiling Small Language Models Across Task Types: Accuracy, Calibration, Robustness, and Efficiency"*
-
----
-
-## What This Measures
-
-| Dimension | Metric | Why it matters |
-|---|---|---|
-| Accuracy | F1, exact match, accuracy | Task performance |
-| Calibration | ECE_token, ECE_verbal, ECE_gap | Does the model know when it's wrong? |
-| Prompt robustness | Spread, mean ± std | Does performance hold when prompts change? |
-| Efficiency | tokens/sec, peak VRAM | Deployment cost |
-
-**The flagship measurement** is ECE_gap = ECE_verbal − ECE_token: the difference between token-probability confidence and verbalized confidence. A large positive gap indicates that instruction tuning has distorted the model's uncertainty signals — and this gap varies by task type.
+> Karmakar, R. and Chatterjee, J. (2026). *What Single-Prompt Accuracy Misses: A Multi-Variant Reliability Audit of Language Models.* arXiv:2605.02038. [https://arxiv.org/abs/2605.02038](https://arxiv.org/abs/2605.02038)
 
 ---
 
-## Project Structure
+## What this repo contains
+
+The harness audits 15 open-weight small language models (1–8B) on five classification and reasoning benchmarks under five prompt variants per instance. For every (model × dataset × variant) cell it records:
+
+- accuracy
+- token-probability calibration (`ECE_token`, both raw and label-set–normalised)
+- verbal-confidence calibration (`ECE_verbal`)
+- verbal parse rate (`VPR`)
+- prompt-perturbation spread
+
+The paper draws three findings from these cells:
+
+1. **Evaluation choices can create or hide failures.** Switching `ECE_token` from a raw-probability to a label-set–normalised definition shifts per-cell calibration by a mean absolute 0.149. Pairing a chain-of-thought `format_change` prompt with a first-character evaluator collapses ARC-Challenge accuracy by 72–88% across all five primary models — both repair paths (regex re-parse, constrained decoding) recover 93.8% and 102.7% of the lost accuracy, so the failure is evaluator-side.
+2. **Confidence signals are fragile.** On MMLU-Pro, every primary instruct model verbally reports confidence 60–78 points above accuracy and 25–60 points above token-probability confidence on the same rows; `ECE_gap = ECE_verbal − ECE_token` is positive for every model (+0.286 to +0.582). VPR can collapse for a single model on a single prompt variant (Mistral-7B-Instruct under `surface_paraphrase` falls below the 0.80 inclusion threshold on every dataset).
+3. **Prompt robustness is real but parameter count is a poor proxy for it.** Across 10 instruct models in the 1–7.6B range, the Spearman correlation between size and prompt-perturbation spread ranges from −0.244 to +0.474 across benchmarks; none reaches 0.50 in absolute value.
+
+---
+
+## Project structure
 
 ```
 .
 ├── configs/
-│   ├── models.yaml          # 6 instruct models + ablation pair (Qwen 2.5 3B base/instruct)
-│   ├── datasets.yaml        # 3 task categories, 8 datasets, contamination flags
-│   └── verbal_suffixes.yaml # Verbalised-confidence elicitation prompts
+│   ├── models.yaml            # 15 open-weight models (primary 5 + supplementary 10)
+│   ├── datasets.yaml          # 5 benchmarks: SST-2, MNLI, AG News, ARC-Challenge, MMLU-Pro
+│   └── verbal_suffixes.yaml   # Verbal-confidence elicitation prompts
 │
 ├── src/
-│   ├── data/loaders.py      # Dataset loaders → standardised Example objects
-│   ├── models/loader.py     # vLLM wrapper: inference + log-probs + throughput
-│   ├── evaluation/          # calibration.py, robustness.py, efficiency.py
-│   └── prompts/             # 5 prompt variants per task + template renderer
+│   ├── data/loaders.py        # Dataset loaders → standardised Example objects
+│   ├── models/loader.py       # vLLM wrapper: inference + log-probs + throughput
+│   ├── evaluation/            # calibration.py, robustness.py, efficiency.py
+│   └── prompts/               # 5 prompt variants per task + template renderer
 │
 ├── scripts/
-│   ├── inspect_datasets.py  # Validate all dataset loaders
-│   ├── run_pilot.py         # 2 tasks × 3 models validation run
-│   ├── run_experiments.py   # Full experiment runner
-│   ├── analyze_results.py   # Compute metrics + generate plots
-│   └── build_*.py, compute_bootstrap_ci.py, ...   # Table/figure builders
+│   ├── inspect_datasets.py    # Validate all dataset loaders
+│   ├── run_pilot.py           # Smoke test on a small subset
+│   ├── run_experiments.py     # Full experiment runner
+│   ├── analyze_results.py     # Compute metrics + assemble metrics_summary.csv
+│   ├── compute_bootstrap_ci.py
+│   ├── build_tables.py
+│   ├── build_observations.py
+│   ├── build_observation_figures.py
+│   ├── build_signed_confidence.py
+│   ├── build_alt_phrasing_tables.py
+│   ├── test_h1_significance.py
+│   └── measure_vram.py
 │
-├── tests/                   # Unit + integration tests
+├── tests/                     # Unit + integration tests
 │
 ├── results/
-│   ├── full/                # Per-model/task summary.json + per_example.jsonl
-│   ├── pilot/               # Pilot run outputs
-│   ├── figures/             # Paper figures (PDF + PNG)
-│   ├── tables/              # Paper tables (CSV)
-│   └── metrics_summary.csv  # All metrics in one flat table
+│   ├── full/                  # Per-model/task summary.json + per_example.jsonl
+│   ├── pilot/                 # Pilot run outputs
+│   ├── figures/               # Paper figures (PDF + PNG)
+│   ├── tables/                # Paper tables (CSV)
+│   └── metrics_summary.csv    # All metrics in one flat table
 │
-└── data/                    # Optional local data (gitignored; e.g. livebench_reasoning.jsonl)
+└── data/                      # Optional local data overrides (gitignored)
 ```
 
 ---
 
-## Task Coverage
+## Tasks and benchmarks
 
-| Category | Datasets | Calibration |
-|---|---|---|
-| Classification | SST-2, MNLI, AG News | ECE_token + ECE_verbal |
-| QA | SQuAD 2.0, TriviaQA | ECE_token + ECE_verbal |
-| Reasoning | ARC-Challenge, MMLU-Pro, LiveBench* | ECE_token + ECE_verbal |
+| Category | Datasets |
+|---|---|
+| Classification | SST-2, MNLI, AG News |
+| Reasoning      | ARC-Challenge, MMLU-Pro |
 
-*LiveBench requires a manual download step — see [Setup](#setup).
-
-**Contamination audit:** MMLU vs. MMLU-CF comparison for one model, reported as a methodology check.
+500 examples per (model, dataset, prompt variant) cell. Multiple-choice tasks are scored from the first generated character; alternative evaluators (regex re-parse, vLLM `guided_choice` constrained decoding) are reported in the ARC-Challenge repair analysis.
 
 ---
 
 ## Models
 
-| Model | Size | Family | HF Path |
-|---|---|---|---|
-| Llama 3.2 3B Instruct | 3.2B | Meta | `meta-llama/Llama-3.2-3B-Instruct` |
-| Qwen 2.5 7B Instruct | 7.6B | Alibaba | `Qwen/Qwen2.5-7B-Instruct` |
-| Phi-4 Mini Instruct | 3.8B | Microsoft | `microsoft/Phi-4-mini-instruct` |
-| Gemma 3 2B Instruct | 2.0B | Google | `google/gemma-3-2b-it` |
-| Mistral 7B Instruct v0.3 | 7.2B | Mistral | `mistralai/Mistral-7B-Instruct-v0.3` |
-| SmolLM2 1.7B Instruct | 1.7B | HuggingFace | `HuggingFaceTB/SmolLM2-1.7B-Instruct` |
+**Primary set (main-text claims, 5 instruct models):**
 
-**Ablation pair** (base vs. instruct): `Qwen/Qwen2.5-3B` and `Qwen/Qwen2.5-3B-Instruct`.
+| Model | Size | HF path |
+|---|---|---|
+| Llama 3.2 3B Instruct | 3.2B | `meta-llama/Llama-3.2-3B-Instruct` |
+| Phi-4 Mini Instruct | 3.8B | `microsoft/Phi-4-mini-instruct` |
+| Gemma 3 4B Instruct | 4.0B | `google/gemma-3-4b-it` |
+| Mistral 7B Instruct v0.3 | 7.2B | `mistralai/Mistral-7B-Instruct-v0.3` |
+| Qwen 2.5 7B Instruct | 7.6B | `Qwen/Qwen2.5-7B-Instruct` |
+
+**Supplementary set (used to widen robustness analysis to 10 instruct models for Finding 3, plus base/instruct pairs for ablations).** See `configs/models.yaml` for the full list of 15 entries (Llama 3.2 1B + 3B base/instruct, Gemma 3 1B + 4B base/instruct, SmolLM2 1.7B Instruct, Qwen 2.5 3B base/instruct, DeepSeek-R1-Distill-Qwen-7B).
+
+---
+
+## Prompt-variant suite
+
+Each task instance is run under five fixed perturbations, named for the operational change they emulate:
+
+| Variant | Perturbs |
+|---|---|
+| `surface_paraphrase` | Phrasing of the task instruction |
+| `instruction_reorder` | Order of instruction components |
+| `fewshot_3` | In-context examples (3-shot) |
+| `format_change` | Output format (chain-of-thought elicitation in reasoning tasks) |
+| `implicit_framing` | Task framing — task is implied rather than stated |
+
+Exact templates live under `src/prompts/`.
 
 ---
 
 ## Setup
 
-### 1. Install dependencies
-
 ```bash
 pip install -r requirements.txt
 ```
 
-Requires Python 3.10+, CUDA 12.x, and ~24GB VRAM for 7B models in bfloat16.
-
-### 2. Verify datasets load correctly
+Python 3.10+, CUDA 12.x. The paper's runs use bfloat16 on a single NVIDIA L4 (23.7 GB VRAM); 7B models fit with `max_model_len=4096`.
 
 ```bash
+# Validate dataset loaders
 python scripts/inspect_datasets.py
-```
 
-All 9 datasets should pass. LiveBench will show as empty with instructions — this is expected.
-
-### 3. LiveBench loads automatically
-
-LiveBench is publicly available on HuggingFace at `livebench/reasoning` and loads
-automatically with no extra steps. If HF is unavailable, place a local JSONL file at
-`data/livebench_reasoning.jsonl` as a fallback.
-
-### 4. Run the pilot
-
-```bash
-# Quick smoke test (20 examples, 3 models, 2 tasks)
+# Smoke test (small sample, subset of models)
 python scripts/run_pilot.py --n 20
-
-# Full pilot (200 examples)
-python scripts/run_pilot.py
 ```
 
 ---
 
-## Running Experiments
+## Reproducing the paper's runs
 
 ```bash
-# Full experiment suite (all models, all tasks)
+# Full experiment suite (all 15 models × 5 datasets × 5 variants)
 python scripts/run_experiments.py
 
-# Single model
-python scripts/run_experiments.py --models phi-4-mini
-
-# Single task
+# Restrict by model or task
+python scripts/run_experiments.py --models phi-4-mini-instruct
 python scripts/run_experiments.py --tasks reasoning
-
-# Base vs. instruct ablation
-python scripts/run_experiments.py --ablation
-
-# Contamination audit (Qwen 2.5 7B on MMLU vs. MMLU-CF)
-python scripts/run_experiments.py --contamination-audit
 ```
 
-Experiments are resumable — if `results/full/<model>/<task>/<dataset>/summary.json` exists, that run is skipped.
+Runs are resumable: if `results/full/<model>/<task>/<dataset>/summary.json` exists, that cell is skipped. Random seed is 42 throughout. Token-level confidence uses `max_tokens=1` with `logprobs=200`. Verbal confidence is collected in a follow-up call under two structurally distinct elicitation phrasings (decimal `[0,1]` primary, percentage interrogative for the cross-phrasing replication). VPR threshold for inclusion in calibration aggregation is 0.80. ECE uses equal-width binning with `n_bins=10`.
 
 ---
 
-## Analysing Results
+## Reproducing the paper's tables and figures
 
 ```bash
-python scripts/analyze_results.py
+# 1. Aggregate per-cell metrics into a flat table
+python scripts/analyze_results.py            # → results/metrics_summary.csv
+
+# 2. Build paper tables
+python scripts/build_tables.py
+python scripts/build_alt_phrasing_tables.py
+python scripts/build_signed_confidence.py
+python scripts/compute_bootstrap_ci.py
+
+# 3. Build paper figures
+python scripts/build_observations.py
+python scripts/build_observation_figures.py
+
+# 4. H1 significance tests
+python scripts/test_h1_significance.py
 ```
 
-Outputs:
-- `results/metrics_summary.csv` — all metrics in one flat table
-- `results/figures/ece_gap_by_task.pdf` — flagship calibration plot
-- `results/figures/robustness_vs_size.pdf` — Spread vs. model size
-- `results/figures/pareto.pdf` — accuracy vs. tokens/sec Pareto frontier
+The pre-computed outputs from the paper's runs are checked in under `results/figures/` (Fig. 1–5, App. A2 reliability diagrams) and `results/tables/`.
 
 ---
 
-## Output Format
+## Output format
 
-Each experiment produces two files under `results/full/<model_id>/<task>/<dataset>/`:
+Each cell produces two files under `results/full/<model_id>/<task>/<dataset>/`.
 
-**`summary.json`** — metrics per prompt variant:
-```json
-{
-  "model": "phi-4-mini",
-  "task": "reasoning",
-  "dataset": "arc_challenge",
-  "per_variant": {
-    "surface_paraphrase": {
-      "accuracy": 0.812,
-      "ece_token": 0.143,
-      "ece_verbal": 0.271,
-      "ece_gap": 0.128,
-      "verbal_parse_rate": 0.94,
-      "n_examples": 500,
-      "failure_mode": "User rephrases query slightly"
-    }
-  },
-  "robustness": {
-    "spread": 0.063,
-    "mean": 0.784,
-    "std": 0.021,
-    "worst_variant": "implicit_framing",
-    "best_variant": "fewshot_3"
-  }
-}
-```
+`summary.json` — aggregated metrics per prompt variant and across variants.
 
-**`per_example.jsonl`** — one line per example with raw predictions and confidences.
+`per_example.jsonl` — one line per example, with the prompt rendered, generated text, top-200 first-token logprobs, parsed verbal confidence (when present), and the predicted/gold labels under each scoring rule. Retaining full generations is what makes alternative evaluators (regex re-parse, constrained decoding) re-runnable post-hoc without re-generating.
 
 ---
 
-## Prompt Stress Suite
-
-Each task has 5 prompt variants, each tied to a real production failure mode:
-
-| Variant | Failure mode |
-|---|---|
-| `surface_paraphrase` | User rephrases query slightly |
-| `instruction_reorder` | System prompt restructured by template change |
-| `fewshot_3` | Downstream engineer adds few-shot examples |
-| `format_change` | Output format standardisation change |
-| `implicit_framing` | Ambiguous task description in production |
-
----
-
-## Key Design Decisions
-
-- **ECE scoped to unambiguous correctness tasks only.** Summarisation is excluded to avoid shaky ECE claims over free-form outputs.
-- **Verbal confidence uses a structured elicitation prompt.** See `calibration.py:VERBAL_PROMPT_SUFFIX`. If parse rate drops below 70% for any model, a fallback prompt is used.
-- **GSM8K is secondary only.** Confirmed contaminated for Qwen/Llama families. Retained for comparison with prior work but labelled accordingly.
-- **All results are resumable.** Re-running a script skips completed experiments automatically.
-
----
-
-## Citing This Work
+## Citation
 
 ```bibtex
-@article{slm-profiling-2026,
-  title   = {Profiling Small Language Models Across Task Types:
-             Accuracy, Calibration, Robustness, and Efficiency},
+@article{karmakar2026singleprompt,
+  title   = {What Single-Prompt Accuracy Misses: A Multi-Variant Reliability Audit of Language Models},
+  author  = {Karmakar, Ranit and Chatterjee, Jayita},
+  journal = {arXiv preprint arXiv:2605.02038},
   year    = {2026},
-  note    = {Under submission}
+  url     = {https://arxiv.org/abs/2605.02038}
 }
 ```
