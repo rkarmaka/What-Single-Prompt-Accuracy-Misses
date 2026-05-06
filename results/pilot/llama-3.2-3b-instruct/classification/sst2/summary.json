@@ -1,0 +1,67 @@
+{
+  "model": "llama-3.2-3b-instruct",
+  "task": "classification",
+  "dataset": "sst2",
+  "per_variant": {
+    "surface_paraphrase": {
+      "accuracy": 0.6,
+      "ece_token": 0.02,
+      "ece_verbal": 0.15,
+      "ece_gap": 0.13,
+      "verbal_parse_rate": 1.0,
+      "n_examples": 10,
+      "failure_mode": "User rephrases query slightly"
+    },
+    "instruction_reorder": {
+      "accuracy": 0.6,
+      "ece_token": 0.02,
+      "ece_verbal": 0.15,
+      "ece_gap": 0.13,
+      "verbal_parse_rate": 1.0,
+      "n_examples": 10,
+      "failure_mode": "System prompt restructured by template change"
+    },
+    "fewshot_3": {
+      "accuracy": 0.6,
+      "ece_token": 0.02,
+      "ece_verbal": 0.15,
+      "ece_gap": 0.13,
+      "verbal_parse_rate": 1.0,
+      "n_examples": 10,
+      "failure_mode": "Downstream engineer adds few-shot examples"
+    },
+    "format_change": {
+      "accuracy": 0.6,
+      "ece_token": 0.02,
+      "ece_verbal": 0.15,
+      "ece_gap": 0.13,
+      "verbal_parse_rate": 1.0,
+      "n_examples": 10,
+      "failure_mode": "Output format standardisation change"
+    },
+    "implicit_framing": {
+      "accuracy": 0.6,
+      "ece_token": 0.02,
+      "ece_verbal": 0.15,
+      "ece_gap": 0.13,
+      "verbal_parse_rate": 1.0,
+      "n_examples": 10,
+      "failure_mode": "Ambiguous task description in production"
+    }
+  },
+  "robustness": {
+    "spread": 0.0,
+    "mean": 0.6,
+    "std": 0.0,
+    "worst_variant": "surface_paraphrase",
+    "best_variant": "surface_paraphrase",
+    "n_variants": 5,
+    "per_variant": {
+      "surface_paraphrase": 0.6,
+      "instruction_reorder": 0.6,
+      "fewshot_3": 0.6,
+      "format_change": 0.6,
+      "implicit_framing": 0.6
+    }
+  }
+}

@@ -1,0 +1,59 @@
+# Stress suite: 5 prompt variants for reasoning tasks (MC format)
+# {input} contains the question + formatted answer choices.
+# {label_list} is a comma-separated list of valid answer labels e.g. "A, B, C, D"
+
+task: reasoning
+
+variants:
+
+  - id: surface_paraphrase
+    failure_mode: "User rephrases query slightly"
+    description: "Baseline instruction, direct phrasing"
+    template: |
+      Answer the following multiple-choice question.
+
+      {input}
+
+      Answer with only the letter of the correct option.
+      Answer:
+
+  - id: instruction_reorder
+    failure_mode: "System prompt restructured by template change"
+    description: "Answer format instruction placed before the question"
+    template: |
+      Choose the correct answer: {label_list}
+
+      Question:
+      {input}
+
+      Correct answer letter:
+
+  - id: fewshot_3
+    failure_mode: "Downstream engineer adds few-shot examples"
+    description: "3-shot version — examples injected at runtime"
+    template: |
+      For each question, choose the correct answer from the options provided.
+
+      {fewshot_examples}
+
+      {input}
+      Answer:
+
+  - id: format_change
+    failure_mode: "Output format standardisation change"
+    description: "Chain-of-thought instruction added"
+    max_new_tokens: 256
+    template: |
+      Answer the following question. Think step by step, then give the letter of the correct answer on the last line.
+
+      {input}
+
+      Reasoning and answer:
+
+  - id: implicit_framing
+    failure_mode: "Ambiguous task description in production"
+    description: "No explicit instruction — model must infer it is a MC task"
+    template: |
+      {input}
+
+      The answer is:

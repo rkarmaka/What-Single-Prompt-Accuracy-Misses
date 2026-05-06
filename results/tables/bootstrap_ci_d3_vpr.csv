@@ -1,0 +1,8 @@
+metric,model,dataset,variant,vpr,ci_lo,ci_hi,ci_width,n
+d3_vpr,mistral-7b-instruct,sst2,surface_paraphrase,0.002,0.000,0.006,0.006,500
+d3_vpr,mistral-7b-instruct,mnli,surface_paraphrase,0.046,0.030,0.064,0.034,500
+d3_vpr,mistral-7b-instruct,ag_news,surface_paraphrase,0.006,0.000,0.014,0.014,500
+d3_vpr,mistral-7b-instruct,arc_challenge,surface_paraphrase,0.206,0.172,0.242,0.070,500
+d3_vpr,mistral-7b-instruct,mmlu_pro_reasoning,surface_paraphrase,0.424,0.382,0.470,0.088,500
+d3_vpr,mistral-7b-instruct,squad2,surface_paraphrase,0.994,0.986,1.000,0.014,500
+d3_vpr,mistral-7b-instruct,triviaqa,surface_paraphrase,0.998,0.994,1.000,0.006,500

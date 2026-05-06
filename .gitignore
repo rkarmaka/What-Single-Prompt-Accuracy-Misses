@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual envs
+.venv/
+venv/
+env/
+.slm-bench/
+.slm_bench/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Local agent / tool state
+.claude/
+.cache/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Local-only data not shipped with the repo
+data/

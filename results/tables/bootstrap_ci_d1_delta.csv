@@ -1,0 +1,7 @@
+metric,variant,mean_abs_delta,ci_lo,ci_hi,ci_width,n_cells
+d1_delta,ALL,0.149,0.118,0.184,0.066,125
+d1_delta,fewshot_3,0.247,0.169,0.335,0.166,25
+d1_delta,format_change,0.173,0.096,0.270,0.174,25
+d1_delta,implicit_framing,0.107,0.056,0.167,0.111,25
+d1_delta,instruction_reorder,0.085,0.050,0.133,0.083,25
+d1_delta,surface_paraphrase,0.135,0.064,0.217,0.154,25

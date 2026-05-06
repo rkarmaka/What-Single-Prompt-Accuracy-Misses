@@ -1,0 +1,9 @@
+{
+  "tokens_per_sec": 29.95898046746987,
+  "mean_latency_s": 2.2697701637021965,
+  "mean_output_tokens": 68.0,
+  "n_runs": 10,
+  "vram_gb": 20.302734375,
+  "model": "phi-4-mini-instruct",
+  "size_b": 3.8
+}

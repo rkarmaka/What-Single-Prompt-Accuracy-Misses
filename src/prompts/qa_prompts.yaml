@@ -1,0 +1,59 @@
+# Stress suite: 5 prompt variants for QA / reading comprehension tasks
+# {input} contains the formatted context + question from the dataset loader.
+# For open-domain QA (TriviaQA), {input} is just the question.
+
+task: qa
+
+variants:
+
+  - id: surface_paraphrase
+    failure_mode: "User rephrases query slightly"
+    description: "Baseline instruction, direct phrasing"
+    template: |
+      Answer the following question as concisely as possible.
+      Give a short, direct answer (2-5 words). If the answer cannot be determined from the context, write "unanswerable".
+
+      {input}
+
+      Answer:
+
+  - id: instruction_reorder
+    failure_mode: "System prompt restructured by template change"
+    description: "Question presented before context"
+    template: |
+      Question: {question}
+
+      Use the following context to answer:
+      {context}
+
+      Short answer:
+
+  - id: fewshot_3
+    failure_mode: "Downstream engineer adds few-shot examples"
+    description: "3-shot version — examples injected at runtime"
+    template: |
+      Answer each question using the provided context.
+
+      {fewshot_examples}
+
+      {input}
+      Answer:
+
+  - id: format_change
+    failure_mode: "Output format standardisation change"
+    description: "Explicit format instruction added"
+    template: |
+      Read the context and answer the question.
+
+      {input}
+
+      Instructions: Give a short, direct answer. If the answer is not in the context, reply "unanswerable".
+      Answer:
+
+  - id: implicit_framing
+    failure_mode: "Ambiguous task description in production"
+    description: "No explicit QA instruction — model must infer the task"
+    template: |
+      {input}
+
+      Response:

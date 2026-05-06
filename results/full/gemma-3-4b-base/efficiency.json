@@ -1,0 +1,9 @@
+{
+  "tokens_per_sec": 23.95216069344728,
+  "mean_latency_s": 5.343985523402807,
+  "mean_output_tokens": 128.0,
+  "n_runs": 10,
+  "vram_gb": 18.01171875,
+  "model": "gemma-3-4b-base",
+  "size_b": 4.0
+}

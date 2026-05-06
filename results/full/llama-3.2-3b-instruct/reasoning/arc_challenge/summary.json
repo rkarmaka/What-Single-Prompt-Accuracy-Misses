@@ -1,0 +1,66 @@
+{
+  "model": "llama-3.2-3b-instruct",
+  "task": "reasoning",
+  "dataset": "arc_challenge",
+  "per_variant": {
+    "surface_paraphrase": {
+      "accuracy": 0.73,
+      "ece_token": 0.029770449655492123,
+      "ece_verbal": 0.16279999999999437,
+      "ece_gap": 0.13302955034450226,
+      "verbal_parse_rate": 1.0,
+      "n_examples": 500,
+      "failure_mode": "User rephrases query slightly"
+    },
+    "instruction_reorder": {
+      "accuracy": 0.718,
+      "ece_token": 0.1768066133338644,
+      "ece_verbal": 0.17272545090179886,
+      "ece_gap": -0.004081162432065549,
+      "verbal_parse_rate": 0.998,
+      "n_examples": 500,
+      "failure_mode": "System prompt restructured by template change"
+    },
+    "fewshot_3": {
+      "accuracy": 0.816,
+      "ece_token": 0.04647778047983512,
+      "ece_verbal": 0.07800000000000337,
+      "ece_gap": 0.03152221952016825,
+      "verbal_parse_rate": 1.0,
+      "n_examples": 500,
+      "failure_mode": "Downstream engineer adds few-shot examples"
+    },
+    "format_change": {
+      "accuracy": 0.098,
+      "ece_token": 0.2934539635544148,
+      "ece_verbal": 0.7768777292576375,
+      "ece_gap": 0.48342376570322276,
+      "verbal_parse_rate": 0.916,
+      "n_examples": 500,
+      "failure_mode": "Output format standardisation change"
+    },
+    "implicit_framing": {
+      "accuracy": 0.738,
+      "ece_token": 0.043737947319447704,
+      "ece_verbal": 0.1666465863453747,
+      "ece_gap": 0.12290863902592698,
+      "verbal_parse_rate": 0.996,
+      "n_examples": 500,
+      "failure_mode": "Ambiguous task description in production"
+    }
+  },
+  "robustness": {
+    "spread": 0.09799999999999998,
+    "mean": 0.7505,
+    "std": 0.038480514549574296,
+    "worst_variant": "instruction_reorder",
+    "best_variant": "fewshot_3",
+    "n_variants": 4,
+    "per_variant": {
+      "surface_paraphrase": 0.73,
+      "instruction_reorder": 0.718,
+      "fewshot_3": 0.816,
+      "implicit_framing": 0.738
+    }
+  }
+}

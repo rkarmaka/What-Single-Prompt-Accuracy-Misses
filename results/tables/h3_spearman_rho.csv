@@ -1,0 +1,6 @@
+dataset,rho,p_value,n,h3_confirmed
+sst2,0.2614,0.4657,10,True
+mnli,0.474,0.1664,10,True
+ag_news,-0.2439,0.4971,10,True
+arc_challenge,0.0152,0.9667,10,True
+mmlu_pro_reasoning,0.304,0.3932,10,True

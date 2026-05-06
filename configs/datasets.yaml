@@ -1,0 +1,189 @@
+# Dataset configurations for SLM benchmarking
+# Organised by task category
+
+# Global sample sizes
+defaults:
+  pilot_n: 200      # examples per dataset during pilot runs
+  full_n: 500       # examples per dataset during full experiments
+  seed: 42
+
+task_categories:
+
+  # ── 1. CLASSIFICATION ──────────────────────────────────────────────────────
+  classification:
+    description: "Single-label text classification with unambiguous correctness"
+    metric_primary: accuracy
+    metric_secondary: f1_macro
+    calibration: ece_token_and_verbal   # unambiguous label → full ECE pipeline
+
+    datasets:
+
+      - id: sst2
+        name: "SST-2"
+        hf_name: "nyu-mll/glue"
+        hf_config: "sst2"
+        split: validation
+        input_field: sentence
+        label_field: label
+        label_map: {0: "negative", 1: "positive"}
+        n_classes: 2
+        contamination_risk: medium   # in most training corpora
+
+      - id: mnli
+        name: "MNLI"
+        hf_name: "nyu-mll/glue"
+        hf_config: "mnli"
+        split: validation_matched
+        input_fields: [premise, hypothesis]
+        label_field: label
+        label_map: {0: "entailment", 1: "neutral", 2: "contradiction"}
+        n_classes: 3
+        contamination_risk: medium
+
+      - id: ag_news
+        name: "AG News"
+        hf_name: "fancyzhx/ag_news"
+        hf_config: null
+        split: test
+        input_field: text
+        label_field: label
+        label_map: {0: "World", 1: "Sports", 2: "Business", 3: "Science/Technology"}
+        n_classes: 4
+        contamination_risk: medium
+
+      - id: mmlu_cf_cls
+        name: "MMLU-CF (Classification subset)"
+        hf_name: "microsoft/MMLU-CF"
+        hf_config: null
+        split: test
+        subset: ["social_sciences", "humanities"]   # subset for classification-style tasks
+        input_field: question
+        label_field: answer
+        n_classes: 4
+        contamination_risk: low    # explicitly contamination-free
+        notes: "Use for contamination audit alongside standard MMLU"
+
+  # ── 2. QA / READING COMPREHENSION ─────────────────────────────────────────
+  qa:
+    description: "Extractive and open-domain QA with exact-match correctness signal"
+    metric_primary: exact_match
+    metric_secondary: f1
+    calibration: ece_token_and_verbal   # EM as correctness signal
+
+    datasets:
+
+      - id: squad2
+        name: "SQuAD 2.0"
+        hf_name: "rajpurkar/squad_v2"
+        hf_config: null
+        split: validation
+        input_fields: [context, question]
+        answer_field: answers
+        has_unanswerable: true   # some questions have no answer
+        contamination_risk: high  # widely used in SFT data
+
+      - id: triviaqa
+        name: "TriviaQA"
+        hf_name: "trivia_qa"
+        hf_config: "rc.nocontext"
+        split: validation
+        input_field: question
+        answer_field: answer.aliases
+        contamination_risk: high
+
+      - id: mmlu_cf_qa
+        name: "MMLU-CF (QA subset)"
+        hf_name: "microsoft/MMLU-CF"
+        hf_config: null
+        split: test
+        subset: ["stem", "other"]
+        input_field: question
+        label_field: answer
+        n_classes: 4
+        contamination_risk: low
+        notes: "Contamination-resistant QA benchmark"
+
+  # ── 3. REASONING ──────────────────────────────────────────────────────────
+  reasoning:
+    description: "Multi-step reasoning with unambiguous correctness"
+    metric_primary: accuracy
+    metric_secondary: null
+    calibration: ece_token_and_verbal
+
+    datasets:
+
+      - id: arc_challenge
+        name: "ARC Challenge"
+        hf_name: "allenai/ai2_arc"
+        hf_config: "ARC-Challenge"
+        split: test
+        input_field: question
+        choices_field: choices
+        label_field: answerKey
+        n_classes: 4
+        contamination_risk: medium
+
+      - id: mmlu_pro_reasoning
+        name: "MMLU-Pro (Reasoning subset)"
+        hf_name: "TIGER-Lab/MMLU-Pro"
+        hf_config: null
+        split: test
+        subset: ["math", "physics", "chemistry"]
+        input_field: question
+        label_field: answer
+        n_classes: 10   # MMLU-Pro has 10 answer choices
+        contamination_risk: low  # harder, reasoning-focused
+        notes: "10-choice questions reduce guessing; more contamination-resistant than MMLU"
+
+      - id: livebench_reasoning
+        name: "LiveBench Reasoning"
+        hf_name: "livebench/live_bench"
+        hf_config: "reasoning"
+        split: test
+        input_field: question
+        label_field: ground_truth
+        contamination_risk: very_low   # monthly-updated, recent sources
+        notes: >
+          Primary contamination-resistant reasoning benchmark.
+          Top models score <70% by design.
+          Use prompt_variant=surface_paraphrase only (contamination protection).
+
+      - id: gsm8k
+        name: "GSM8K"
+        hf_name: "openai/gsm8k"
+        hf_config: "main"
+        split: test
+        input_field: question
+        label_field: answer
+        contamination_risk: very_high  # confirmed in Qwen/Llama training data
+        notes: >
+          SECONDARY ONLY. Retained for comparison with prior work.
+          Results must be flagged as potentially contaminated in the paper.
+          Do not use as primary reasoning metric.
+
+# ── CONTAMINATION AUDIT ────────────────────────────────────────────────────
+contamination_audit:
+  description: >
+    Run Qwen 2.5 7B on standard MMLU vs. MMLU-CF and report the score drop.
+    Expected drop: 14-16 points per ACL 2025 MMLU-CF paper.
+  model: qwen-2.5-7b
+  prompt_variant: surface_paraphrase  # variant 1 only for the audit
+
+  datasets:
+    - id: mmlu_standard
+      name: "MMLU (standard)"
+      hf_name: "cais/mmlu"
+      hf_config: "all"
+      split: test
+      input_field: question
+      label_field: answer
+      n_classes: 4
+
+    - id: mmlu_cf
+      name: "MMLU-CF"
+      hf_name: "microsoft/MMLU-CF"
+      hf_config: null
+      split: test
+      input_field: question
+      label_field: answer
+      n_classes: 4

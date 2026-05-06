@@ -1,0 +1,67 @@
+{
+  "model": "qwen-2.5-7b-instruct",
+  "task": "classification",
+  "dataset": "sst2",
+  "per_variant": {
+    "surface_paraphrase": {
+      "accuracy": 0.925,
+      "ece_token": 0.0759,
+      "ece_verbal": 0.0265,
+      "ece_gap": -0.0494,
+      "verbal_parse_rate": 1.0,
+      "n_examples": 200,
+      "failure_mode": "User rephrases query slightly"
+    },
+    "instruction_reorder": {
+      "accuracy": 0.82,
+      "ece_token": 0.1168,
+      "ece_verbal": 0.0926,
+      "ece_gap": -0.0242,
+      "verbal_parse_rate": 1.0,
+      "n_examples": 200,
+      "failure_mode": "System prompt restructured by template change"
+    },
+    "fewshot_3": {
+      "accuracy": 0.835,
+      "ece_token": 0.6198,
+      "ece_verbal": 0.098,
+      "ece_gap": -0.5218,
+      "verbal_parse_rate": 1.0,
+      "n_examples": 200,
+      "failure_mode": "Downstream engineer adds few-shot examples"
+    },
+    "format_change": {
+      "accuracy": 0.915,
+      "ece_token": 0.0824,
+      "ece_verbal": 0.0365,
+      "ece_gap": -0.0459,
+      "verbal_parse_rate": 1.0,
+      "n_examples": 200,
+      "failure_mode": "Output format standardisation change"
+    },
+    "implicit_framing": {
+      "accuracy": 0.91,
+      "ece_token": 0.0586,
+      "ece_verbal": 0.0357,
+      "ece_gap": -0.0229,
+      "verbal_parse_rate": 1.0,
+      "n_examples": 200,
+      "failure_mode": "Ambiguous task description in production"
+    }
+  },
+  "robustness": {
+    "spread": 0.1050000000000001,
+    "mean": 0.881,
+    "std": 0.04420407221060073,
+    "worst_variant": "instruction_reorder",
+    "best_variant": "surface_paraphrase",
+    "n_variants": 5,
+    "per_variant": {
+      "surface_paraphrase": 0.925,
+      "instruction_reorder": 0.82,
+      "fewshot_3": 0.835,
+      "format_change": 0.915,
+      "implicit_framing": 0.91
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "model": "llama-3.2-1b-base",
+  "task": "classification",
+  "dataset": "mnli",
+  "per_variant": {
+    "surface_paraphrase": {
+      "accuracy": 0.33,
+      "ece_token": 0.056398220593003104,
+      "ece_verbal": 0.19389999999999996,
+      "ece_gap": 0.13750177940699687,
+      "verbal_parse_rate": 1.0,
+      "n_examples": 500,
+      "failure_mode": "User rephrases query slightly"
+    },
+    "instruction_reorder": {
+      "accuracy": 0.366,
+      "ece_token": 0.1583426390259546,
+      "ece_verbal": 0.1651447661469933,
+      "ece_gap": 0.006802127121038698,
+      "verbal_parse_rate": 0.898,
+      "n_examples": 500,
+      "failure_mode": "System prompt restructured by template change"
+    },
+    "fewshot_3": {
+      "accuracy": 0.366,
+      "ece_token": 0.32459796178647676,
+      "ece_verbal": 0.3193181818181814,
+      "ece_gap": -0.005279779968295373,
+      "verbal_parse_rate": 0.088,
+      "n_examples": 500,
+      "failure_mode": "Downstream engineer adds few-shot examples"
+    },
+    "format_change": {
+      "accuracy": 0.648,
+      "ece_token": 0.5665666559520139,
+      "ece_verbal": 0.14318637274549106,
+      "ece_gap": -0.4233802832065229,
+      "verbal_parse_rate": 0.998,
+      "n_examples": 500,
+      "failure_mode": "Output format standardisation change"
+    },
+    "implicit_framing": {
+      "accuracy": 0.36,
+      "ece_token": 0.26784478059654,
+      "ece_verbal": 0.2063034188034189,
+      "ece_gap": -0.061541361793121085,
+      "verbal_parse_rate": 0.936,
+      "n_examples": 500,
+      "failure_mode": "Ambiguous task description in production"
+    }
+  },
+  "robustness": {
+    "spread": 0.035999999999999976,
+    "mean": 0.3554999999999999,
+    "std": 0.014924811556599289,
+    "worst_variant": "surface_paraphrase",
+    "best_variant": "instruction_reorder",
+    "n_variants": 4,
+    "per_variant": {
+      "surface_paraphrase": 0.33,
+      "instruction_reorder": 0.366,
+      "fewshot_3": 0.366,
+      "implicit_framing": 0.36
+    }
+  }
+}

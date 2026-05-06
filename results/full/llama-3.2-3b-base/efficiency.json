@@ -1,0 +1,9 @@
+{
+  "tokens_per_sec": 36.69566752235509,
+  "mean_latency_s": 0.9810422436945373,
+  "mean_output_tokens": 36.0,
+  "n_runs": 10,
+  "vram_gb": 20.3046875,
+  "model": "llama-3.2-3b-base",
+  "size_b": 3.2
+}

@@ -1,0 +1,66 @@
+{
+  "model": "smollm2-1.7b-instruct",
+  "task": "reasoning",
+  "dataset": "mmlu_pro_reasoning",
+  "per_variant": {
+    "surface_paraphrase": {
+      "accuracy": 0.17,
+      "ece_token": 0.06221095897822232,
+      "ece_verbal": 0.6645823514644371,
+      "ece_gap": 0.6023713924862149,
+      "verbal_parse_rate": 0.956,
+      "n_examples": 500,
+      "failure_mode": "User rephrases query slightly"
+    },
+    "instruction_reorder": {
+      "accuracy": 0.118,
+      "ece_token": 0.1964318708500276,
+      "ece_verbal": 0.6924632110874229,
+      "ece_gap": 0.4960313402373953,
+      "verbal_parse_rate": 0.938,
+      "n_examples": 500,
+      "failure_mode": "System prompt restructured by template change"
+    },
+    "fewshot_3": {
+      "accuracy": 0.12,
+      "ece_token": 0.25634178328810253,
+      "ece_verbal": 0.6769909797160311,
+      "ece_gap": 0.42064919642792853,
+      "verbal_parse_rate": 0.986,
+      "n_examples": 500,
+      "failure_mode": "Downstream engineer adds few-shot examples"
+    },
+    "format_change": {
+      "accuracy": 0.094,
+      "ece_token": 0.26241078268914597,
+      "ece_verbal": 0.6801409481132126,
+      "ece_gap": 0.4177301654240666,
+      "verbal_parse_rate": 0.848,
+      "n_examples": 500,
+      "failure_mode": "Output format standardisation change"
+    },
+    "implicit_framing": {
+      "accuracy": 0.06,
+      "ece_token": 0.19579763365220582,
+      "ece_verbal": 0.7350177726358189,
+      "ece_gap": 0.5392201389836131,
+      "verbal_parse_rate": 0.994,
+      "n_examples": 500,
+      "failure_mode": "Ambiguous task description in production"
+    }
+  },
+  "robustness": {
+    "spread": 0.11000000000000001,
+    "mean": 0.117,
+    "std": 0.0389486841883009,
+    "worst_variant": "implicit_framing",
+    "best_variant": "surface_paraphrase",
+    "n_variants": 4,
+    "per_variant": {
+      "surface_paraphrase": 0.17,
+      "instruction_reorder": 0.118,
+      "fewshot_3": 0.12,
+      "implicit_framing": 0.06
+    }
+  }
+}

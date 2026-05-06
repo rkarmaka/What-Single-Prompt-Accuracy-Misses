@@ -1,0 +1,7 @@
+model,size_b,family,SQuAD2,TriviaQA
+llama-3.2-3b-instruct,3.2,llama,0.470,0.644
+phi-4-mini-instruct,3.8,phi,0.460,0.582
+gemma-3-4b-instruct,4.0,gemma,0.448,0.550
+mistral-7b-instruct,7.2,mistral,0.432,0.364
+qwen-2.5-7b-instruct,7.6,qwen,0.134,0.064
+smollm2-1.7b-instruct,1.7,smollm,0.362,0.376

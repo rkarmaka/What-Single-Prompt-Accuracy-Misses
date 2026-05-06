@@ -1,0 +1,9 @@
+{
+  "tokens_per_sec": 17.558203410944877,
+  "mean_latency_s": 4.613228250306565,
+  "mean_output_tokens": 81.0,
+  "n_runs": 10,
+  "vram_gb": 19.58984375,
+  "model": "mistral-7b-instruct",
+  "size_b": 7.2
+}

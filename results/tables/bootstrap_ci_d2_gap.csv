@@ -1,0 +1,6 @@
+metric,model,ece_gap,ci_lo,ci_hi,ci_width,n_variants_used,n_examples
+d2_gap,llama-3.2-3b-instruct,0.576,0.541,0.594,0.053,3,1500
+d2_gap,phi-4-mini-instruct,0.470,0.432,0.480,0.048,2,1000
+d2_gap,gemma-3-4b-instruct,0.260,0.246,0.277,0.031,3,1500
+d2_gap,mistral-7b-instruct,0.490,0.466,0.505,0.039,2,1000
+d2_gap,qwen-2.5-7b-instruct,0.360,0.344,0.373,0.029,3,1500

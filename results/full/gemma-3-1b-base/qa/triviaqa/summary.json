@@ -1,0 +1,66 @@
+{
+  "model": "gemma-3-1b-base",
+  "task": "qa",
+  "dataset": "triviaqa",
+  "per_variant": {
+    "surface_paraphrase": {
+      "accuracy": 0.048,
+      "ece_token": 0.19156621654059736,
+      "ece_verbal": 0.7337979094076693,
+      "ece_gap": 0.542231692867072,
+      "verbal_parse_rate": 0.574,
+      "n_examples": 500,
+      "failure_mode": "User rephrases query slightly"
+    },
+    "instruction_reorder": {
+      "accuracy": 0.016,
+      "ece_token": 0.17137854395233573,
+      "ece_verbal": 0.7789473684210512,
+      "ece_gap": 0.6075688244687154,
+      "verbal_parse_rate": 0.19,
+      "n_examples": 500,
+      "failure_mode": "System prompt restructured by template change"
+    },
+    "fewshot_3": {
+      "accuracy": 0.004,
+      "ece_token": 0.2665230425645055,
+      "ece_verbal": 0.7968750000000046,
+      "ece_gap": 0.5303519574354991,
+      "verbal_parse_rate": 0.64,
+      "n_examples": 500,
+      "failure_mode": "Downstream engineer adds few-shot examples"
+    },
+    "format_change": {
+      "accuracy": 0.012,
+      "ece_token": 0.20429897004751155,
+      "ece_verbal": 0.7946666666666649,
+      "ece_gap": 0.5903676966191533,
+      "verbal_parse_rate": 0.3,
+      "n_examples": 500,
+      "failure_mode": "Output format standardisation change"
+    },
+    "implicit_framing": {
+      "accuracy": 0.016,
+      "ece_token": 0.210650415732932,
+      "ece_verbal": 0.7649122807017527,
+      "ece_gap": 0.5542618649688207,
+      "verbal_parse_rate": 0.228,
+      "n_examples": 500,
+      "failure_mode": "Ambiguous task description in production"
+    }
+  },
+  "robustness": {
+    "spread": 0.044,
+    "mean": 0.021,
+    "std": 0.01634013463836819,
+    "worst_variant": "fewshot_3",
+    "best_variant": "surface_paraphrase",
+    "n_variants": 4,
+    "per_variant": {
+      "surface_paraphrase": 0.048,
+      "instruction_reorder": 0.016,
+      "fewshot_3": 0.004,
+      "implicit_framing": 0.016
+    }
+  }
+}

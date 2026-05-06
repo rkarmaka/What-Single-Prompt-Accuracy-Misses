@@ -1,0 +1,6 @@
+model,ARC-C_normal,ARC-C_fc,ARC-C_drop,MMLU-Pro_normal,MMLU-Pro_fc,MMLU-Pro_drop
+llama-3.2-3b-instruct,0.750,0.098,-0.652,0.236,0.018,-0.218
+phi-4-mini-instruct,0.842,0.180,-0.662,0.311,0.090,-0.222
+gemma-3-4b-instruct,0.705,0.198,-0.506,0.177,0.080,-0.097
+mistral-7b-instruct,0.783,0.128,-0.655,0.273,0.030,-0.243
+qwen-2.5-7b-instruct,0.897,0.104,-0.793,0.284,0.014,-0.270

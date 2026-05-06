@@ -1,0 +1,27 @@
+{
+  "model": "gemma-3-1b-instruct",
+  "task": "reasoning",
+  "dataset": "livebench_reasoning",
+  "per_variant": {
+    "surface_paraphrase": {
+      "accuracy": 0.005,
+      "ece_token": 0.6263666311084304,
+      "ece_verbal": 0.7999999999999999,
+      "ece_gap": 0.17363336889156955,
+      "verbal_parse_rate": 0.06,
+      "n_examples": 200,
+      "failure_mode": "User rephrases query slightly"
+    }
+  },
+  "robustness": {
+    "spread": 0.0,
+    "mean": 0.005,
+    "std": 0.0,
+    "worst_variant": "surface_paraphrase",
+    "best_variant": "surface_paraphrase",
+    "n_variants": 1,
+    "per_variant": {
+      "surface_paraphrase": 0.005
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "tokens_per_sec": 38.68348390318418,
+  "mean_latency_s": 3.3089056900964353,
+  "mean_output_tokens": 128.0,
+  "n_runs": 10,
+  "vram_gb": 20.353515625,
+  "model": "qwen-2.5-3b-instruct",
+  "size_b": 3.1
+}

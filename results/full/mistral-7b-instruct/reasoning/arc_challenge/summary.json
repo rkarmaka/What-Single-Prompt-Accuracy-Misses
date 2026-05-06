@@ -1,0 +1,66 @@
+{
+  "model": "mistral-7b-instruct",
+  "task": "reasoning",
+  "dataset": "arc_challenge",
+  "per_variant": {
+    "surface_paraphrase": {
+      "accuracy": 0.792,
+      "ece_token": 0.13247996229882075,
+      "ece_verbal": 0.30278640776698895,
+      "ece_gap": 0.1703064454681682,
+      "verbal_parse_rate": 0.206,
+      "n_examples": 500,
+      "failure_mode": "User rephrases query slightly"
+    },
+    "instruction_reorder": {
+      "accuracy": 0.764,
+      "ece_token": 0.12808821303724172,
+      "ece_verbal": 0.22606200000000554,
+      "ece_gap": 0.09797378696276382,
+      "verbal_parse_rate": 1.0,
+      "n_examples": 500,
+      "failure_mode": "System prompt restructured by template change"
+    },
+    "fewshot_3": {
+      "accuracy": 0.84,
+      "ece_token": 0.06326112607241009,
+      "ece_verbal": 0.14901467505241534,
+      "ece_gap": 0.08575354898000524,
+      "verbal_parse_rate": 0.954,
+      "n_examples": 500,
+      "failure_mode": "Downstream engineer adds few-shot examples"
+    },
+    "format_change": {
+      "accuracy": 0.128,
+      "ece_token": 0.30956042951440926,
+      "ece_verbal": 0.8293000000000041,
+      "ece_gap": 0.5197395704855949,
+      "verbal_parse_rate": 1.0,
+      "n_examples": 500,
+      "failure_mode": "Output format standardisation change"
+    },
+    "implicit_framing": {
+      "accuracy": 0.736,
+      "ece_token": 0.14757806979359606,
+      "ece_verbal": 0.25454800000000394,
+      "ece_gap": 0.10696993020640788,
+      "verbal_parse_rate": 1.0,
+      "n_examples": 500,
+      "failure_mode": "Ambiguous task description in production"
+    }
+  },
+  "robustness": {
+    "spread": 0.10399999999999998,
+    "mean": 0.7829999999999999,
+    "std": 0.03840572873934303,
+    "worst_variant": "implicit_framing",
+    "best_variant": "fewshot_3",
+    "n_variants": 4,
+    "per_variant": {
+      "surface_paraphrase": 0.792,
+      "instruction_reorder": 0.764,
+      "fewshot_3": 0.84,
+      "implicit_framing": 0.736
+    }
+  }
+}

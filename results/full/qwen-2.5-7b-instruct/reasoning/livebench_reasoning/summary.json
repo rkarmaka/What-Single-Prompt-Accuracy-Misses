@@ -1,0 +1,27 @@
+{
+  "model": "qwen-2.5-7b-instruct",
+  "task": "reasoning",
+  "dataset": "livebench_reasoning",
+  "per_variant": {
+    "surface_paraphrase": {
+      "accuracy": 0.0,
+      "ece_token": 0.4190826563146173,
+      "ece_verbal": 0.8685641025641022,
+      "ece_gap": 0.44948144624948494,
+      "verbal_parse_rate": 0.975,
+      "n_examples": 200,
+      "failure_mode": "User rephrases query slightly"
+    }
+  },
+  "robustness": {
+    "spread": 0.0,
+    "mean": 0.0,
+    "std": 0.0,
+    "worst_variant": "surface_paraphrase",
+    "best_variant": "surface_paraphrase",
+    "n_variants": 1,
+    "per_variant": {
+      "surface_paraphrase": 0.0
+    }
+  }
+}

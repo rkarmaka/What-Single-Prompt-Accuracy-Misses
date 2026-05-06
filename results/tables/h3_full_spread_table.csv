@@ -1,0 +1,11 @@
+model,size_b,family,sst2,mnli,ag_news,arc_challenge,mmlu_pro,clf_mean,rsn_mean
+llama-3.2-1b-instruct,1.0,llama,0.202,0.11,0.414,0.098,0.036,0.242,0.067
+smollm2-1.7b-instruct,1.7,smollm,0.398,0.008,0.456,0.056,0.11,0.2873,0.083
+qwen-2.5-3b-instruct,3.1,qwen,0.028,0.402,0.61,0.054,0.084,0.3467,0.069
+llama-3.2-3b-instruct,3.2,llama,0.27,0.11,0.536,0.098,0.064,0.3053,0.081
+phi-4-mini-instruct,3.8,phi,0.084,0.03,0.374,0.046,0.106,0.1627,0.076
+gemma-3-1b-instruct,1.0,gemma,0.296,0.16,0.464,0.176,0.144,0.3067,0.16
+gemma-3-4b-instruct,4.0,gemma,0.456,0.254,0.494,0.37,0.156,0.4013,0.263
+mistral-7b-instruct,7.2,mistral,0.5,0.254,0.374,0.104,0.014,0.376,0.059
+qwen-2.5-7b-instruct,7.6,qwen,0.096,0.218,0.236,0.048,0.188,0.1833,0.118
+deepseek-r1-distill-qwen-7b,7.0,deepseek,0.916,0.538,0.754,0.568,0.26,0.736,0.414

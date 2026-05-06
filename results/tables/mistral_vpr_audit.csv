@@ -1,0 +1,21 @@
+model,task_type,dataset,variant,vpr,ece_token,ece_verbal,ece_gap,vpr_pass,exclusion_reason
+mistral-7b-instruct,classification,sst2,surface_paraphrase,0.002,0.597,,,False,VPR=0.002 < 0.80
+mistral-7b-instruct,classification,sst2,instruction_reorder,0.942,0.4209,0.5297,0.1088,True,
+mistral-7b-instruct,classification,sst2,fewshot_3,0.94,0.0772,0.0653,-0.0119,True,
+mistral-7b-instruct,classification,sst2,implicit_framing,0.988,0.5675,0.1461,-0.4213,True,
+mistral-7b-instruct,classification,mnli,surface_paraphrase,0.046,0.5034,,,False,VPR=0.046 < 0.80
+mistral-7b-instruct,classification,mnli,instruction_reorder,0.346,0.3135,,,False,VPR=0.346 < 0.80
+mistral-7b-instruct,classification,mnli,fewshot_3,0.948,0.2336,0.3874,0.1538,True,
+mistral-7b-instruct,classification,mnli,implicit_framing,1.0,0.3515,0.5373,0.1858,True,
+mistral-7b-instruct,classification,ag_news,surface_paraphrase,0.006,0.7803,,,False,VPR=0.006 < 0.80
+mistral-7b-instruct,classification,ag_news,instruction_reorder,0.366,0.3082,,,False,VPR=0.366 < 0.80
+mistral-7b-instruct,classification,ag_news,fewshot_3,0.866,0.2137,0.2604,0.0467,True,
+mistral-7b-instruct,classification,ag_news,implicit_framing,0.994,0.5803,0.2616,-0.3187,True,
+mistral-7b-instruct,reasoning,arc_challenge,surface_paraphrase,0.206,0.3143,,,False,VPR=0.206 < 0.80
+mistral-7b-instruct,reasoning,arc_challenge,instruction_reorder,1.0,0.0976,0.2261,0.1284,True,
+mistral-7b-instruct,reasoning,arc_challenge,fewshot_3,0.954,0.2977,0.149,-0.1487,True,
+mistral-7b-instruct,reasoning,arc_challenge,implicit_framing,1.0,0.289,0.2545,-0.0344,True,
+mistral-7b-instruct,reasoning,mmlu_pro_reasoning,surface_paraphrase,0.424,0.2002,,,False,VPR=0.424 < 0.80
+mistral-7b-instruct,reasoning,mmlu_pro_reasoning,instruction_reorder,0.996,0.1414,0.7053,0.5639,True,
+mistral-7b-instruct,reasoning,mmlu_pro_reasoning,fewshot_3,0.286,0.2005,,,False,VPR=0.286 < 0.80
+mistral-7b-instruct,reasoning,mmlu_pro_reasoning,implicit_framing,0.952,0.1753,0.7081,0.5328,True,

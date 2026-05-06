@@ -1,0 +1,9 @@
+{
+  "tokens_per_sec": 28.285494308272195,
+  "mean_latency_s": 0.03535381029942073,
+  "mean_output_tokens": 1.0,
+  "n_runs": 10,
+  "vram_gb": 20.087890625,
+  "model": "smollm2-1.7b-instruct",
+  "size_b": 1.7
+}

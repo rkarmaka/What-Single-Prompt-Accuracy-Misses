@@ -1,0 +1,66 @@
+{
+  "model": "llama-3.2-1b-base",
+  "task": "classification",
+  "dataset": "ag_news",
+  "per_variant": {
+    "surface_paraphrase": {
+      "accuracy": 0.414,
+      "ece_token": 0.10901707379000902,
+      "ece_verbal": 0.2185000000000003,
+      "ece_gap": 0.10948292620999128,
+      "verbal_parse_rate": 1.0,
+      "n_examples": 500,
+      "failure_mode": "User rephrases query slightly"
+    },
+    "instruction_reorder": {
+      "accuracy": 0.266,
+      "ece_token": 0.24156654109778183,
+      "ece_verbal": 0.3743902439024393,
+      "ece_gap": 0.13282370280465747,
+      "verbal_parse_rate": 0.984,
+      "n_examples": 500,
+      "failure_mode": "System prompt restructured by template change"
+    },
+    "fewshot_3": {
+      "accuracy": 0.294,
+      "ece_token": 0.04349276779612215,
+      "ece_verbal": 0.1993392070484582,
+      "ece_gap": 0.15584643925233604,
+      "verbal_parse_rate": 0.908,
+      "n_examples": 500,
+      "failure_mode": "Downstream engineer adds few-shot examples"
+    },
+    "format_change": {
+      "accuracy": 0.45,
+      "ece_token": 0.3475631266062677,
+      "ece_verbal": 0.05140562248995983,
+      "ece_gap": -0.29615750411630787,
+      "verbal_parse_rate": 0.996,
+      "n_examples": 500,
+      "failure_mode": "Output format standardisation change"
+    },
+    "implicit_framing": {
+      "accuracy": 0.292,
+      "ece_token": 0.052583226639976166,
+      "ece_verbal": 0.22026209677419356,
+      "ece_gap": 0.1676788701342174,
+      "verbal_parse_rate": 0.992,
+      "n_examples": 500,
+      "failure_mode": "Ambiguous task description in production"
+    }
+  },
+  "robustness": {
+    "spread": 0.14799999999999996,
+    "mean": 0.3165,
+    "std": 0.05736505905165617,
+    "worst_variant": "instruction_reorder",
+    "best_variant": "surface_paraphrase",
+    "n_variants": 4,
+    "per_variant": {
+      "surface_paraphrase": 0.414,
+      "instruction_reorder": 0.266,
+      "fewshot_3": 0.294,
+      "implicit_framing": 0.292
+    }
+  }
+}

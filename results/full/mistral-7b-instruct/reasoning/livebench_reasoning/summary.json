@@ -1,0 +1,27 @@
+{
+  "model": "mistral-7b-instruct",
+  "task": "reasoning",
+  "dataset": "livebench_reasoning",
+  "per_variant": {
+    "surface_paraphrase": {
+      "accuracy": 0.315,
+      "ece_token": 0.30274830140033526,
+      "ece_verbal": 0.7438235294117632,
+      "ece_gap": 0.44107522801142796,
+      "verbal_parse_rate": 0.51,
+      "n_examples": 200,
+      "failure_mode": "User rephrases query slightly"
+    }
+  },
+  "robustness": {
+    "spread": 0.0,
+    "mean": 0.315,
+    "std": 0.0,
+    "worst_variant": "surface_paraphrase",
+    "best_variant": "surface_paraphrase",
+    "n_variants": 1,
+    "per_variant": {
+      "surface_paraphrase": 0.315
+    }
+  }
+}

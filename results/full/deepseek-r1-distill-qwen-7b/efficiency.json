@@ -1,0 +1,9 @@
+{
+  "tokens_per_sec": 17.013068048049714,
+  "mean_latency_s": 1.5870153416035464,
+  "mean_output_tokens": 27.0,
+  "n_runs": 10,
+  "vram_gb": 19.841796875,
+  "model": "deepseek-r1-distill-qwen-7b",
+  "size_b": 7.0
+}

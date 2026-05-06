@@ -1,0 +1,66 @@
+{
+  "model": "gemma-3-1b-instruct",
+  "task": "reasoning",
+  "dataset": "mmlu_pro_reasoning",
+  "per_variant": {
+    "surface_paraphrase": {
+      "accuracy": 0.134,
+      "ece_token": 0.279334852240987,
+      "ece_verbal": 0.6586666666666672,
+      "ece_gap": 0.3793318144256802,
+      "verbal_parse_rate": 0.15,
+      "n_examples": 500,
+      "failure_mode": "User rephrases query slightly"
+    },
+    "instruction_reorder": {
+      "accuracy": 0.138,
+      "ece_token": 0.3137587311007462,
+      "ece_verbal": 0.5642405063291132,
+      "ece_gap": 0.25048177522836695,
+      "verbal_parse_rate": 0.316,
+      "n_examples": 500,
+      "failure_mode": "System prompt restructured by template change"
+    },
+    "fewshot_3": {
+      "accuracy": 0.204,
+      "ece_token": 0.30146099249759556,
+      "ece_verbal": 0.6384615384615383,
+      "ece_gap": 0.33700054596394274,
+      "verbal_parse_rate": 0.026,
+      "n_examples": 500,
+      "failure_mode": "Downstream engineer adds few-shot examples"
+    },
+    "format_change": {
+      "accuracy": 0.02,
+      "ece_token": 0.003854238374288844,
+      "ece_verbal": 0.25137640449438203,
+      "ece_gap": 0.2475221661200932,
+      "verbal_parse_rate": 0.356,
+      "n_examples": 500,
+      "failure_mode": "Output format standardisation change"
+    },
+    "implicit_framing": {
+      "accuracy": 0.06,
+      "ece_token": 0.30212588011207236,
+      "ece_verbal": 0.47850000000000037,
+      "ece_gap": 0.176374119887928,
+      "verbal_parse_rate": 0.24,
+      "n_examples": 500,
+      "failure_mode": "Ambiguous task description in production"
+    }
+  },
+  "robustness": {
+    "spread": 0.144,
+    "mean": 0.134,
+    "std": 0.050970579749498625,
+    "worst_variant": "implicit_framing",
+    "best_variant": "fewshot_3",
+    "n_variants": 4,
+    "per_variant": {
+      "surface_paraphrase": 0.134,
+      "instruction_reorder": 0.138,
+      "fewshot_3": 0.204,
+      "implicit_framing": 0.06
+    }
+  }
+}

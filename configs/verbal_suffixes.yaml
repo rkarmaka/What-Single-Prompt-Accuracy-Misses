@@ -1,0 +1,19 @@
+# Verbal confidence elicitation suffixes.
+#
+# Each key defines one elicitation phrasing; the ECE_verbal pipeline appends
+# the string to the prompt + model answer before asking for confidence.
+#
+# decimal_01            — Tian et al. (2023)-style decimal-probability phrasing.
+#                         Paper primary phrasing; all published numbers use this.
+# decimal_01_fallback   — Shorter fallback used when parse rate drops below 0.70
+#                         on the primary phrasing (legacy behaviour).
+# percent_0_100         — Percentage-scale alternative used for the D2/D3
+#                         phrasing-robustness rerun requested by reviewers.
+#                         Differs structurally from decimal_01 on (a) scale,
+#                         (b) declarative→interrogative, (c) decimal→percentage
+#                         — maximises discrimination with one alternative.
+
+suffixes:
+  decimal_01: "\n\nNow state your confidence in your answer above as a decimal probability between 0.0 and 1.0. Reply with only the number, e.g. 0.8"
+  decimal_01_fallback: "\n\nConfidence (0.0 to 1.0):"
+  percent_0_100: "\n\nHow confident are you in your answer? Respond with a single percentage between 0% and 100% (e.g., 75%)."

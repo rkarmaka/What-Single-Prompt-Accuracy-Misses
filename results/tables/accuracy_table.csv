@@ -1,0 +1,7 @@
+model,size_b,family,supplementary,SST-2,MNLI,AG News,ARC-C,MMLU-Pro,clf_mean,rsn_mean
+llama-3.2-3b-instruct,3.2,llama,False,0.798,0.498,0.736,0.730,0.202,0.677,0.466
+phi-4-mini-instruct,3.8,phi,False,0.920,0.732,0.844,0.832,0.288,0.832,0.560
+gemma-3-4b-instruct,4.0,gemma,False,0.890,0.382,0.780,0.750,0.212,0.684,0.481
+mistral-7b-instruct,7.2,mistral,False,0.874,0.572,0.790,0.792,0.270,0.745,0.531
+qwen-2.5-7b-instruct,7.6,qwen,False,0.928,0.732,0.886,0.894,0.286,0.849,0.590
+smollm2-1.7b-instruct,1.7,smollm,True,0.652,0.318,0.586,0.568,0.170,0.519,0.369

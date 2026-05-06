@@ -1,0 +1,70 @@
+# Stress suite: 5 prompt variants for classification tasks
+# Each variant is anchored to a real production failure mode.
+# Labels are letters (A/B/C/D) matching the lettered choices, consistent with
+# reasoning tasks and ensuring unambiguous first-token ECE_token extraction.
+# {input} and {choices} are filled at runtime (choices = "A. label, B. label, ...").
+
+task: classification
+
+variants:
+
+  - id: surface_paraphrase
+    failure_mode: "User rephrases query slightly"
+    description: "Baseline instruction, direct phrasing"
+    template: |
+      Classify the following text.
+
+      Text: {input}
+
+      Choices: {choices}
+
+      Answer with only the letter of the correct label.
+      Answer:
+
+  - id: instruction_reorder
+    failure_mode: "System prompt restructured by template change"
+    description: "Choices presented before text"
+    template: |
+      Choose the correct label from the options below.
+
+      Options: {choices}
+
+      Text to classify: {input}
+
+      Your answer (letter only):
+
+  - id: fewshot_3
+    failure_mode: "Downstream engineer adds few-shot examples"
+    description: "3-shot version — examples injected at runtime from dataset"
+    template: |
+      Classify each text using one of the given labels. Answer with only the letter.
+
+      {fewshot_examples}
+
+      Text: {input}
+      Choices: {choices}
+      Answer:
+
+  - id: format_change
+    failure_mode: "Output format standardisation change"
+    description: "Bullet-point format for choices"
+    template: |
+      Read the text below and select the most appropriate category.
+
+      Text: {input}
+
+      Categories:
+      {choices_bulleted}
+
+      Respond with exactly one category letter.
+      Category:
+
+  - id: implicit_framing
+    failure_mode: "Ambiguous task description in production"
+    description: "Task instruction is implicit, no explicit 'classify' instruction"
+    template: |
+      Text: {input}
+
+      What best describes this text? Choose from: {choices}
+
+      Answer:
