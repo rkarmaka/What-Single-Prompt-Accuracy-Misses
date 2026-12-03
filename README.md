@@ -18,9 +18,11 @@ The harness audits 15 open-weight small language models (1–8B) on five classif
 
 The paper draws three findings from these cells:
 
-1. **Evaluation choices can create or hide failures.** Switching `ECE_token` from a raw-probability to a label-set–normalised definition shifts per-cell calibration by a mean absolute 0.149. Pairing a chain-of-thought `format_change` prompt with a first-character evaluator collapses ARC-Challenge accuracy by 72–88% across all five primary models — both repair paths (regex re-parse, constrained decoding) recover 93.8% and 102.7% of the lost accuracy, so the failure is evaluator-side.
+1. **Where the instruction sits changes classification accuracy by tens of points.** Moving the task instruction off a one-sentence input (`instruction_reorder`) costs accuracy in every AG News and SST-2 cell: 0.061 to 0.471, with all 10 paired bootstrap CIs strictly above zero. `instruction_reorder` is never the best of the four variants in any of the 25 cells. On the reasoning benchmarks the same move does nothing (−0.063 to +0.043). Reproduce with `scripts/make_ordering_figure.py`.
 2. **Confidence signals are fragile.** On MMLU-Pro, every primary instruct model verbally reports confidence 60–78 points above accuracy and 25–60 points above token-probability confidence on the same rows; `ECE_gap = ECE_verbal − ECE_token` is positive for every model (+0.286 to +0.582). VPR can collapse for a single model on a single prompt variant (Mistral-7B-Instruct under `surface_paraphrase` falls below the 0.80 inclusion threshold on every dataset).
 3. **Prompt robustness is real but parameter count is a poor proxy for it.** Across 10 instruct models in the 1–7.6B range, the Spearman correlation between size and prompt-perturbation spread ranges from −0.244 to +0.474 across benchmarks; none reaches 0.50 in absolute value.
+
+The paper also reports two evaluation-side artefacts found in this harness itself: switching `ECE_token` from a raw-probability to a label-set–normalised definition shifts per-cell calibration by a mean absolute 0.149, and pairing a chain-of-thought `format_change` prompt with a first-character evaluator collapses ARC-Challenge accuracy by 72–88% across all five primary models (both repair paths recover 93.8% and 102.7% of the lost accuracy, so the failure is evaluator-side, not model-side). Reproduce the rescoring with `scripts/rederive_all.py`.
 
 ---
 
@@ -50,6 +52,9 @@ The paper draws three findings from these cells:
 │   ├── build_observation_figures.py
 │   ├── build_signed_confidence.py
 │   ├── build_alt_phrasing_tables.py
+│   ├── rederive_all.py         # Re-score every cell under one canonical extractor
+│   ├── make_ordering_figure.py # Finding 1: paired instruction-placement effect
+│   ├── make_paper_figures.py   # Paper figures from results/tables/
 │   ├── test_h1_significance.py
 │   └── measure_vram.py
 │
@@ -57,8 +62,7 @@ The paper draws three findings from these cells:
 │
 ├── results/
 │   ├── full/                  # Per-model/task summary.json + per_example.jsonl
-│   ├── pilot/                 # Pilot run outputs
-│   ├── figures/               # Paper figures (PDF + PNG)
+│   ├── figures/               # Paper figures (PDF)
 │   ├── tables/                # Paper tables (CSV)
 │   └── metrics_summary.csv    # All metrics in one flat table
 │
@@ -155,15 +159,26 @@ python scripts/build_alt_phrasing_tables.py
 python scripts/build_signed_confidence.py
 python scripts/compute_bootstrap_ci.py
 
-# 3. Build paper figures
+# 3. Re-score every cell under one canonical extractor (evaluator artefacts)
+python scripts/rederive_all.py               # → results/tables/rederived_*.csv
+
+# 4. Build paper figures
 python scripts/build_observations.py
 python scripts/build_observation_figures.py
+python scripts/make_paper_figures.py         # → results/figures/
+python scripts/make_ordering_figure.py       # → Finding 1 figure + ordering_effect.csv
 
-# 4. H1 significance tests
+# 5. H1 significance tests
 python scripts/test_h1_significance.py
 ```
 
-The pre-computed outputs from the paper's runs are checked in under `results/figures/` (Fig. 1–5, App. A2 reliability diagrams) and `results/tables/`.
+Both `make_paper_figures.py` and `make_ordering_figure.py` resolve their inputs
+relative to this repository. Override with `SLM_TABLES` / `SLM_RESULTS` to point
+them at a copy of the data elsewhere, and `FIG_OUT` to redirect the figures.
+
+The pre-computed outputs from the paper's runs are checked in under
+`results/figures/` and `results/tables/`. This repository carries the five
+benchmarks the paper reports — SST-2, MNLI, AG News, ARC-Challenge and MMLU-Pro.
 
 ---
 
